@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OpenSpace Mission Control</title>
+    <style>
+        body { background: #111; color: #fff; font-family: sans-serif; text-align: center; }
+        .btn { background: #228be6; color: white; border: none; padding: 15px 30px; margin: 10px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+        .btn:hover { background: #1c7ed6; }
+        .btn:disabled { background: #444; cursor: not-allowed; }
+        #status { color: #fab005; font-weight: bold; }
+        #fleet-list { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+        .dynamic-btn { background: #12b886; width: 250px; }
+        .record-btn { background: #e03131; }
+        .stop-btn { background: #e8590c; }
+        .play-btn { background: #0b7285; }
+        .hud-container { background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 15px; margin: 20px auto; max-width: 400px; text-align: left; }
+        .hud-line { margin: 8px 0; font-family: monospace; font-size: 14px; color: #a9e34b; }
+        .hud-val { color: #fff; font-weight: bold;}
+    </style>
+</head>
+<body>
+    <h1>🚀 OpenSpace Control Deck</h1>
+    <p>Status: <span id="status">Connecting...</span></p>
+
+    <div class="hud-container">
+        <h4 style="margin-top: 0; color: #228be6; border-bottom: 1px solid #333; padding-bottom: 5px;">Live Telemetry HUD!</h4>
+        <div class="hud-line">Simulation Time: <span id="hud-time" class="hud-val">--:--:--</span></div>
+        <div class="hud-line">Warp Speed: <span id="hud-speed" class="hud-val">1x</span></div>
+        <div class="hud-line">Target: <span id="hud-target" class="hud-val" style="color: #fcc419;">None</span></div>
+        <div class="hud-line">Distance: <span id="hud-dist" class="hud-val">--- km</span></div>
+        <div class="hud-line">Recording: <span id="hud-recording" class="hud-val">Idle</span></div>
+    </div>
+
+    <h3>🛰️ Live Fleet Manifest</h3>
+    <div id="fleet-list"></div>
+
+    <hr style="border-color: #333;">
+
+    <h3>⏱️ Time Warp</h3>
+    <button class="btn" onclick="changeTime(0)">Pause Time</button>
+    <button class="btn" onclick="changeTime(1)">1x (Normal)</button>
+    <button class="btn" onclick="changeTime(10)">Speed: 10x</button>
+    <button class="btn" onclick="changeTime(100)">Speed: 100x</button>
+
+    <hr style="border-color: #333;">
+
+    <h3>Cinematics</h3>
+    <button class="btn record-btn" id="recordBtn" onclick="startRecording()">Start Recording</button>
+    <button class="btn stop-btn" id="stopBtn" onclick="stopRecording()" disabled>⏹ Stop Recording</button>
+    <br>
+    <button class="btn play-btn" id="playBtn" onclick="playSession()" disabled>▶ Play 'Fleet Showcase'</button>
+
+    <script src="control.js"></script>
+</body>
+</html>
